@@ -113,7 +113,7 @@ ol.steps,ul{margin:6px 0;padding-left:20px;line-height:1.65}
 #compass .needle{position:absolute;left:50%;top:50%;width:4px;height:32px;margin:-16px 0 0 -2px;background:linear-gradient(#ff5a3c 50%,#d9e6df 50%);border-radius:2px}
 
 /* editor do ponto/furo */
-#sheet{position:fixed;left:0;right:0;bottom:0;z-index:2500;max-height:82vh;overflow:auto;-webkit-overflow-scrolling:touch;background:#0f1d16;border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:2px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;box-shadow:0 -8px 30px #0009}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:2500;max-height:72vh;overflow:auto;-webkit-overflow-scrolling:touch;background:#0f1d16;border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:2px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .25s ease;box-shadow:0 -8px 30px #0009}
 #sheet.on{transform:none}
 .pf{display:grid;grid-template-columns:1fr;gap:4px;width:100%}
 .pf label{font-size:12px;color:var(--mute);margin-top:6px}
@@ -137,6 +137,7 @@ details input{margin-top:6px}
 .lbl.river{background:rgba(20,70,110,.92);font-size:11.5px;padding:4px 8px;line-height:1.25}
 .lbl.gl{color:#fff;background:rgba(12,22,16,.6);font:600 10px/1 Arial;padding:1px 3px;border-radius:3px}
 
+@media(min-width:900px){header.topcard .glass,#warn{max-width:460px}#drawer{right:auto;width:500px;border-radius:20px 20px 0 0}}
 /* impressão */
 .printonly{display:none}
 #printplan svg{width:100%;height:auto}
@@ -471,7 +472,7 @@ window.addEventListener('beforeprint',buildPrint);
 renumber();drawLines();drawHoles();drawPts();paintChips();paintList();paintPlan();paintSave();sync();drawGrat();fitAll();setTimeout(updateRiverLabels,200);
 if(/^#tab=/.test(location.hash)){setTimeout(function(){var b=document.querySelector('.tabs button[data-t="'+location.hash.slice(5)+'"]');if(b)b.click()},400)}
 if(location.hash==='#selftest'){setTimeout(function(){var r=[];try{S.furos[0].status='com';S.furos[0].ouro='0,3 g';save();var ls=JSON.parse(localStorage.getItem(LS));r.push('salvo:'+ls.furos[0].status+'/'+ls.furos[0].ouro);var n0=S.furos.length;addFuro(7.735,-61.052,'A',1,0);r.push('add:'+n0+'->'+S.furos.length);closeSheet();r.push('csv:'+csvText().split('\r\n').length);drawProfile(PROF[0].a,PROF[0].b,'p1');r.push('prof:'+document.querySelector('#chart path').getAttribute('d').length);measureClick({latlng:{lat:7.74,lng:-61.05}});measureClick({latlng:{lat:7.73,lng:-61.05}});r.push('meas:'+measPts.length);buildPrint();r.push('print:'+document.querySelectorAll('#printdoc table').length);r.push('w:'+document.documentElement.clientWidth+'/'+window.innerWidth+' sw:'+document.documentElement.scrollWidth+' map:'+document.getElementById('map').offsetWidth+' hdr:'+document.querySelector('header').offsetWidth);localStorage.removeItem(LS);document.title='SELFTEST '+r.join(' | ')}catch(e){document.title='SELFTEST ERRO '+e.message}},700)}
-})();
+window.__open=function(id){var f=holeBy(id);if(f){map.setView([f.lat,f.lon],17);openSheet(f,false);return}var p=pontoBy(id);if(p){map.setView([p.lat,p.lon],17);openSheet(p,true)}};})();
 
 </script>
 
@@ -483,6 +484,7 @@ function openD(o){dr.classList.toggle('open',o);document.body.classList.toggle('
 document.getElementById('grab').onclick=function(){openD(!dr.classList.contains('open'))};
 [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.addEventListener('click',function(){openD(true)})});
 fab.onclick=function(){menu.classList.toggle('show');fab.classList.toggle('open')};
+var mh=location.hash.match(/^#(furo|ponto)=([\w\-]+)/);if(mh){setTimeout(function(){window.__open&&window.__open(decodeURIComponent(mh[2]))},500)}
 ['addF','addP','gps'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){menu.classList.remove('show');fab.classList.remove('open')})});
 })();
 </script>
