@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <script>window.onerror=function(m,s,l,c,e){document.title="ERRO: "+m+" @"+l+":"+c};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b140f">
@@ -93,7 +94,7 @@ input[type=range]{padding:0;height:34px;accent-color:#e0703a}
 <div id="map"></div>
 <div id="top">
   <h1>Baixão Via Venezuela</h1>
-  <div class="sub">Sifontes, Bolívar · topo = norte · água nasce no sul e corre para o norte</div>
+  <div class="sub">Sifontes, Bolívar · topo = norte · água nasce no sul e corre para o norte · <span id="ver" style="color:#f2c84b;pointer-events:auto" >v5 · 17/12 00:50</span> <span id="upd" style="pointer-events:auto;text-decoration:underline;color:#9fd4ff">atualizar</span></div>
   <div id="chips"></div><div id="bstat"></div>
 </div>
 <div id="rail">
@@ -249,7 +250,7 @@ map.on("click",function(e){if(!meas.on){if(ADD.on){placePoint(e.latlng.lat,e.lat
 $("bMed").onclick=function(){setMeasure(!meas.on)};$("mUndo").onclick=function(){meas.pts.pop();drawMeas();if(meas.pts.length<1)$("mtxt").textContent="Toque no mapa para marcar os pontos."};$("mClear").onclick=function(){meas.pts=[];meas.lay.clearLayers();$("mtxt").textContent="Toque no mapa para marcar os pontos."};$("mClose").onclick=function(){setMeasure(false)};
 $("bAll").onclick=function(){map.fitBounds(L.latLngBounds([[7.7260,-61.0600],[7.7440,-61.0400]]))};
 $("bFav").onclick=function(){openTab("ouro");if(!map.hasLayer(OV.favor)){OV.favor.addTo(map);paintChips()}};
-$("bHere").onclick=gps;$("bLay").onclick=function(){openTab("camadas")};
+$("bHere").onclick=gps;$("upd").onclick=function(){try{if(window.caches)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}catch(e){}location.replace(location.pathname+"?v="+Date.now()+location.hash)};$("bLay").onclick=function(){openTab("camadas")};
 
 // ---------- adicionar ponto ----------
 var ADD={on:false};
